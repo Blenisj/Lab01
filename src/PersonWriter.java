@@ -7,33 +7,37 @@ import java.util.Scanner;
 
 import static java.nio.file.StandardOpenOption.CREATE;
 
-public class PersonGenerator {
+public class PersonWriter {
     public static void main(String[] args)
     {
-
-        String ID = "";
-        String fName = "";
-        String lName = "";
-        String title = "";
-        int YOB = 0;
-        String csvRec = "";
-        boolean done = false;
-
         Scanner in = new Scanner(System.in);
 
-        ArrayList<String> recs = new ArrayList<>();
+        Person perp;
+        ArrayList<Person> recs = new ArrayList<>();
+
+        String id;
+        String firstName;
+        String lastName;
+        String title;
+        int yob;
+        String rec;
+        boolean done = false;
+
+
+
+
 
         do {
 
-            ID = SafeInput.getNonZeroLenString(in, "Enter the ID");
-            fName = SafeInput.getNonZeroLenString(in, "Enter the first name");
-            lName = SafeInput.getNonZeroLenString(in, "Enter the last name");
+            id = SafeInput.getNonZeroLenString(in, "Enter the ID");
+            firstName = SafeInput.getNonZeroLenString(in, "Enter the first name");
+            lastName = SafeInput.getNonZeroLenString(in, "Enter the last name");
             title = SafeInput.getNonZeroLenString(in, "Enter the title");
-            YOB = SafeInput.getRangedInt(in, "Enter the year for the age calc: ", 1000, 9999);
+            yob = SafeInput.getRangedInt(in, "Enter the year for the age calc: ", 1000, 9999);
 
-            csvRec = ID + ", " + fName + ", " + lName + ", " + title + ", " + YOB;
+            perp = new Person(id, firstName, lastName, title, yob);
 
-            recs.add(csvRec);
+            recs.add(perp);
 
             done = SafeInput.getYNConfirm(in, "Are you done");
         }while(!done);
@@ -49,9 +53,9 @@ public class PersonGenerator {
             BufferedWriter writer =
                     new BufferedWriter(new OutputStreamWriter(out));
 
-            for(String rec : recs)
+            for(Person r : recs)
             {
-                writer.write(rec, 0, rec.length());
+                writer.write(r.toCSVDataString(), 0, r.toCSVDataString().length());
 
                 writer.newLine();
 
