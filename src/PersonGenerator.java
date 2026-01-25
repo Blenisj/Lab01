@@ -7,7 +7,7 @@ import java.util.Scanner;
 
 import static java.nio.file.StandardOpenOption.CREATE;
 
-public class PersonWriter {
+public class PersonGenerator {
     public static void main(String[] args)
     {
         Scanner in = new Scanner(System.in);
@@ -22,10 +22,6 @@ public class PersonWriter {
         int yob;
         String rec;
         boolean done = false;
-
-
-
-
 
         do {
 
@@ -43,7 +39,8 @@ public class PersonWriter {
         }while(!done);
 
         File workingDirectory = new File(System.getProperty("user.dir"));
-        Path file = Paths.get(workingDirectory.getPath() + "\\src\\Persondata.txt");
+        Path file
+                = Paths.get(workingDirectory.getPath() + "\\src\\Persondata.txt");
 
         try
         {

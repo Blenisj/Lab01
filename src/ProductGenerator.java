@@ -7,20 +7,19 @@ import java.util.Scanner;
 
 import static java.nio.file.StandardOpenOption.CREATE;
 
-public class ProductWriter {
+public class ProductGenerator {
     public static void main(String[] args)
     {
+        Scanner in = new Scanner(System.in);
+        Product prod;
+        ArrayList<Product> recs = new ArrayList<>();
 
         String ID = "";
         String name = "";
         String description = "";
         double cost = 0;
-        String csvRec = "";
+        String rec;
         boolean done = false;
-
-        Scanner in = new Scanner(System.in);
-
-        ArrayList<String> recs = new ArrayList<>();
 
         do {
 
@@ -29,9 +28,9 @@ public class ProductWriter {
             description = SafeInput.getNonZeroLenString(in, "Enter product Description");
             cost = SafeInput.getRangedDouble(in, "Enter Product cost:", 0, 9999999);
 
-            csvRec = ID + ", " + name + ", " + description + ", " + cost;
+            prod = new Product (ID, name, description, cost);
 
-            recs.add(csvRec);
+            recs.add(prod);
 
             done = SafeInput.getYNConfirm(in, "Are you done");
         }while(!done);
@@ -47,9 +46,9 @@ public class ProductWriter {
             BufferedWriter writer =
                     new BufferedWriter(new OutputStreamWriter(out));
 
-            for(String rec : recs)
+            for(Product r : recs)
             {
-                writer.write(rec, 0, rec.length());
+                writer.write(r.toCSVDataString(), 0, r.toCSVDataString().length());
 
                 writer.newLine();
 

@@ -1,4 +1,5 @@
-000001, Pipewood, Long Beam Leaf, 600.0
+5,labtest,this is a dcescription,100.2
+
 000002, Lembas, Elven Wayfare Bread, 200.0
 000003, Wine, Woodland Elf Wine, 400.0
 000004, Mushrooms, Farmer Took's Finest, 125.0
